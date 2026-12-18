@@ -61,10 +61,10 @@ details.how ul{margin:8px 0 0;padding-left:18px;display:grid;gap:4px}
     <div class="bar" role="progressbar" aria-label="Plan progress" aria-valuemin="0" aria-valuemax="730" id="bar-wrap"><i id="bar"></i></div>
   </div>
   <div class="controls">
+    <label class="field">Bible version (Read &amp; Listen links)<select id="ver"></select></label>
     <label class="field">Start date<input type="date" id="start"></label>
     <label class="field">Jump to month<select id="month"></select></label>
     <label class="field">Search<input type="search" id="q" placeholder="e.g. Psalms 23, Romans, Mark"></label>
-    <label class="field">Bible version<select id="ver"></select></label>
     <label class="check"><input type="checkbox" id="hide"> Hide completed days</label>
     <button class="btn primary" id="today" type="button">Go to today</button>
     <button class="btn" id="next" type="button">Next unticked day</button>
@@ -76,7 +76,7 @@ details.how ul{margin:8px 0 0;padding-left:18px;display:grid;gap:4px}
       <li><b>Video</b> opens the YouTube playlist video at the start time. YouTube links cannot set a stop time, so pause at the stop time shown.</li>
       <li>Through The Bible times are estimates: each message's real video length is split across its days by the verses read. Where Poonen actually changes chapter may differ by a few minutes.</li>
       <li><b>Verse By Verse</b> links go to the message(s) covering that day's verses. This series exists for Genesis, Ezra, Nehemiah, Proverbs, Daniel, Haggai, Zechariah, Malachi and every New Testament book, so most Old Testament days show none. These messages are not timed and can span several days.</li>
-      <li><b>Read</b> and <b>Listen</b> beside each reading open the passage on BibleGateway in the Bible version you choose. Listen plays the first chapter of the reading as a narrated audio Bible; turn on Continuous Play there to carry on. Audio isn't available for every book in every version.</li>
+      <li><b>Read</b> and <b>Listen</b> beside each reading open the passage on BibleGateway in the Bible version you choose. Listen plays the first chapter of the reading as a narrated audio Bible; turn on Continuous Play there to carry on. There is no Listen button for AMPC because BibleGateway has no audio for it, and other versions may lack audio for some books.</li>
       <li>Ticks, the start date and the Bible version are saved in this browser only.</li>
     </ul>
   </details>
@@ -147,7 +147,7 @@ function persist(){
   try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}
   hot?.snapshot?.(()=>({start:state.start,done:[...doneSet],hide:state.hide,ver:state.ver}));
 }
-const VERS=[['NASB1995','NASB (1995)','mcconachie/nasb1995'],['NIV','NIV','mclean/niv'],['ESV','ESV','mclean/esv'],['KJV','KJV','mclean/kjv'],['NKJV','NKJV','bubb/nkjv'],['NLT','NLT','breathe/nlt'],['CSB','CSB','mohr/csb']];
+const VERS=[['AMPC','AMPC',''],['ESV','ESV','mclean/esv'],['KJV','KJV','mclean/kjv'],['NASB1995','NASB (1995)','mcconachie/nasb1995'],['NLT','NLT','breathe/nlt']];
 const AB={'Genesis':'Gen','Exodus':'Exod','Leviticus':'Lev','Numbers':'Num','Deuteronomy':'Deut','Joshua':'Josh','Judges':'Judg','Ruth':'Ruth','1 Samuel':'1Sam','2 Samuel':'2Sam','1 Kings':'1Kgs','2 Kings':'2Kgs','1 Chronicles':'1Chr','2 Chronicles':'2Chr','Ezra':'Ezra','Nehemiah':'Neh','Esther':'Esth','Job':'Job','Psalms':'Ps','Proverbs':'Prov','Ecclesiastes':'Eccl','Song of Solomon':'Song','Isaiah':'Isa','Jeremiah':'Jer','Lamentations':'Lam','Ezekiel':'Ezek','Daniel':'Dan','Hosea':'Hos','Joel':'Joel','Amos':'Amos','Obadiah':'Obad','Jonah':'Jonah','Micah':'Mic','Nahum':'Nah','Habakkuk':'Hab','Zephaniah':'Zeph','Haggai':'Hag','Zechariah':'Zech','Malachi':'Mal','Matthew':'Matt','Mark':'Mark','Luke':'Luke','John':'John','Acts':'Acts','Romans':'Rom','1 Corinthians':'1Cor','2 Corinthians':'2Cor','Galatians':'Gal','Ephesians':'Eph','Philippians':'Phil','Colossians':'Col','1 Thessalonians':'1Thess','2 Thessalonians':'2Thess','1 Timothy':'1Tim','2 Timothy':'2Tim','Titus':'Titus','Philemon':'Phlm','Hebrews':'Heb','James':'Jas','1 Peter':'1Pet','2 Peter':'2Pet','1 John':'1John','2 John':'2John','3 John':'3John','Jude':'Jude','Revelation':'Rev'};
 const ONECH=new Set(['Obadiah','Philemon','2 John','3 John','Jude']);
 function verInfo(){return VERS.find(v=>v[0]===state.ver)||VERS[0];}
@@ -157,7 +157,7 @@ function readURL(ref){
 }
 function listenURL(ref){
   const m=ref.match(/^((?:[1-3] )?[A-Za-z][A-Za-z ]*?) (\d+)/);
-  if(!m||!AB[m[1]])return '';
+  if(!m||!AB[m[1]]||!verInfo()[2])return '';
   return 'https://www.biblegateway.com/audio/'+verInfo()[2]+'/'+AB[m[1]]+'.'+(ONECH.has(m[1])?'1':m[2]);
 }
 function refLinks(r){
