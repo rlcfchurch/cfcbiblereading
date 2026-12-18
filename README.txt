@@ -15,4 +15,4 @@ NOTES
 - Plan data is built in and works offline after the first visit. Fonts and the
   audio/video links need internet.
 - Ticks and start date are saved on each person's own device.
-- To update: upload new files and change CACHE='bible-plan-v5' in sw.js to v6.
+- To update: upload new files and change CACHE='bible-plan-v9' in sw.js to v10.
